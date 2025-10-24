@@ -1,0 +1,247 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+class NearbyDoctorsSection extends StatelessWidget {
+  const NearbyDoctorsSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final doctors = [
+      {
+        'name': 'Clark Mark',
+        'type': 'Dentist',
+        'experience': '4 Years',
+        'rating': 4.8,
+        'reviews': 40,
+        'liked': false,
+        'image': 'assets/images/medcare_doctor_2.png',
+        'hospital': 'Horizon Medical Center',
+        'distance': '2km Away',
+        'time': '10:30am - 05:00pm',
+        'schedule': 'Tomorrow',
+      },
+      {
+        'name': 'White Mond',
+        'type': 'Neurologist',
+        'experience': '15 Years',
+        'rating': 4.9,
+        'reviews': 440,
+        'liked': true,
+        'image': 'assets/images/medcare_doctor_3.png',
+        'hospital': 'Horizon Medical Center',
+        'distance': '2km Away',
+        'time': '10:30am - 05:00pm',
+        'schedule': 'Tomorrow',
+      },
+      {
+        'name': 'Wilson Herwitz',
+        'type': 'General Practitioner',
+        'experience': '10 Years',
+        'rating': 4.9,
+        'reviews': 440,
+        'liked': false,
+        'image': 'assets/images/medcare_doctor_3.png',
+        'hospital': 'Horizon Medical Center',
+        'distance': '2km Away',
+        'time': '10:30am - 05:00pm',
+        'schedule': 'Tomorrow',
+      },
+    ];
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header Row
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Nearest Doctors',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              Row(
+                children: const [
+                  Text(
+                    'See All',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Colors.blue,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  SizedBox(width: 4),
+                  Icon(Icons.arrow_forward_ios, size: 14, color: Colors.blue),
+                ],
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 8),
+
+          // Doctor cards
+          for (var doc in doctors) DoctorCard(doctor: doc),
+        ],
+      ),
+    );
+  }
+}
+
+class DoctorCard extends StatelessWidget {
+  final Map<String, dynamic> doctor;
+  const DoctorCard({super.key, required this.doctor});
+
+  @override
+  Widget build(BuildContext context) {
+    final bool liked = doctor['liked'] ?? false;
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 6,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          // Top Row - Doctor Info + Like Button
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Doctor Image
+              CircleAvatar(
+                radius: 28,
+                backgroundImage: AssetImage(doctor['image']),
+              ),
+              const SizedBox(width: 12),
+
+              // Doctor Details
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      doctor['name'],
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${doctor['type']} • ${doctor['experience']}',
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: Colors.black54,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        Text(
+                          '${doctor['rating']}',
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+
+                        const Icon(Icons.star, size: 16, color: Colors.amber),
+
+                        const SizedBox(width: 4),
+                        Text(
+                          '${doctor['reviews']} Reviews',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Colors.black54,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+
+              // Like Button
+              Icon(
+                liked ? Icons.favorite : Icons.favorite_border,
+                color: liked ? Colors.red : Colors.grey,
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 12),
+
+          // Schedule Row
+          Row(
+            children: [
+              SvgPicture.asset(
+                'assets/icons/calendar.svg',
+                height: 16,
+                width: 16,
+                colorFilter: const ColorFilter.mode(
+                  Colors.blue,
+                  BlendMode.srcIn,
+                ),
+              ),
+              const SizedBox(width: 6),
+              Text(doctor['schedule'], style: const TextStyle(fontSize: 13)),
+              const SizedBox(width: 16),
+              SvgPicture.asset(
+                'assets/icons/clock.svg',
+                height: 16,
+                width: 16,
+                colorFilter: const ColorFilter.mode(
+                  Colors.blue,
+                  BlendMode.srcIn,
+                ),
+              ),
+              const SizedBox(width: 6),
+              Text(doctor['time'], style: const TextStyle(fontSize: 13)),
+            ],
+          ),
+
+          const SizedBox(height: 16),
+          Divider(height: 1, color: Colors.grey[200]),
+
+          const SizedBox(height: 16),
+
+          // Hospital Info Row
+          Row(
+            children: [
+              const Icon(
+                Icons.location_on_outlined,
+                size: 20,
+                color: Colors.green,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  doctor['hospital'],
+                  style: const TextStyle(
+                    color: Colors.green,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              Text(
+                doctor['distance'],
+                style: const TextStyle(fontSize: 13, color: Colors.black),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
